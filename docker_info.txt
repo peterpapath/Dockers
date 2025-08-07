@@ -1,0 +1,32 @@
+# Step 1: Build the Docker Image (in the directory with Dockerfile)
+docker build -t ctf-challenge .
+
+# Step 2: Run the Container
+docker run -d -p <host port>:<docker port> --name <docker name> ctf-challenge
+
+# Step 3: Access the Challenge
+http://localhost:8080
+
+# For interactive exploration:
+docker run -it --rm ctf-challenge /bin/bash
+
+# After building the images To save in a tar file
+docker save -o <save_file.tar> <docker id>
+
+# To run from the tar file
+docker load -i <save_file.tar>
+docker run -d -p 5000:5000 <docker-name>
+
+
+# Clear volumes and networks
+docker volume prune
+docker network prune
+
+# Run a docker in the host network 
+docker run -itd --rm --network host --name <docker_name> <docker_image>
+
+# Create a VLANMAN network (gateway and subnet from command `ip route`)
+docker network create -d macvlan --subnet 192.168.110.0/24 --gateway 192.168.110.2 -o parent=wlan0 petros_network
+# Run a docker inside it
+docker run -itd --rm --network petros_network --ip 192.168.110.192 --name thor busybox
+# Must have promiscius mode enabled

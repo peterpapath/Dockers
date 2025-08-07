@@ -1,0 +1,5 @@
+# 1. Build:
+docker build -t c-program .
+
+# 2. Run:
+docker run --rm c-program

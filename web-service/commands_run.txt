@@ -1,0 +1,8 @@
+# Build:
+docker build -t web-service .
+
+# Run
+docker run -p 1234:5000 --rm web-service
+
+# Access
+http://localhost:1234

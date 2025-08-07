@@ -1,0 +1,12 @@
+
+# Build Image
+docker build -t linux-env .
+
+# Run with network
+docker run -it -p 5555:5555 --rm linux-env
+
+# Interactive Shell Mode
+docker run -it --rm linux-env /bin/bash
+
+
+Sudo Password: password

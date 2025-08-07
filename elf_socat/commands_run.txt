@@ -1,0 +1,14 @@
+# 1. Build:
+docker build -t elf-socat .
+
+# 2. Run:
+docker run -p 5555:5555 --rm elf-socat
+
+
+## Network error
+
+# Get a shell
+docker exec -it <container-id> /bin/bash
+
+# Install Network Tools
+apt-get install -y net-tools lsof iproute2

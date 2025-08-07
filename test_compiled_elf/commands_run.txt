@@ -1,0 +1,5 @@
+# 1. Build:
+docker build -t elf-program .
+
+# 2. Run:
+docker run --rm elf-program
