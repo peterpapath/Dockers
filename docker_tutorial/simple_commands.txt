@@ -1,0 +1,28 @@
+# To pull down the image
+docker pull busybox
+
+# To see the downloaded images
+docker images
+
+# To run the docker from the image
+docker run busybox
+
+# To run a command from inside the container
+docker run busybox <command>
+
+# To show all the containers running
+docker ps
+
+# To see all the containers on our machine
+docker ps -a
+
+# To get inside the container
+docker run -it busybox sh
+
+# To remove all the containers created
+docker rm <container-id>
+OR
+docker container prune
+
+# To automatically delete the container when exited
+docker run --rm -it busybox sh

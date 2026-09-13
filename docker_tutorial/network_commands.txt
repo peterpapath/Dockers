@@ -1,0 +1,10 @@
+# List the networks
+docker network ls
+
+# Inspect a specific one
+docker network inspect <network_name>
+
+# Create a network
+docker network create <network_name>
+
+# 

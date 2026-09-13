@@ -1,0 +1,15 @@
+# To run the webapp that is stored in docker hub
+docker rnu --rm -it <dockerhub_registry>
+
+# In order to access the website expose a port
+docker run -P --name <container_name> <dockerhub_registry>
+
+# In order to see the exposed port
+docker port <container_name>
+
+# To specify a custom port
+docker run -p 8888:80 <dockerhub_registry>
+
+# To stop the container
+docker stop <container_name>
+

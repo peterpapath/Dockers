@@ -1,0 +1,21 @@
+# Specify the base image
+FROM <base_image>
+
+# Setup a working directory
+WORKDIR <working directory>
+
+# Copy the requirements file and run it(for python in this case)
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy all files
+COPY . .
+
+# Run a command
+RUN <command>
+
+# Expose the port the webserver is running on
+EXPOSE <port>
+
+# Write the command to run the application
+CMD ["python", "./app.py"]
