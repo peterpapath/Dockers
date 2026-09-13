@@ -7,4 +7,27 @@ docker network inspect <network_name>
 # Create a network
 docker network create <network_name>
 
-# 
+## MAC VLAN NETWORK
+# Create the network
+docker network create -d macvlan --subnet 192.168.1.0/24 --gateway 192.168.1.254 -o parent=eth0 <network_name>
+
+# To run the container
+docker run -itd --rm --network vlan-net --ip 192.168.1.23 --name <container_name> busybox
+
+# here we need to enable promiscuous mode so that it can talk to my network
+ip link set eth0 promisc on
+(There was a problem with wifi, use the ethernet interface)
+(Also this way there is no DHCP)
+
+# To solve this you can set an ip range
+
+## Create subnetworks
+docker network create -d macvlan --subnet 192.168.20.0/24 --gateway 192.168.20.1 --o parent=eth0.20
+
+## IPVLAN L2 (Share the host's mac address)
+# Create the network
+docker network create -d ipvlan --subnet 192.168.1.0/24 --gateway 192.168.1.254 -o parent=eth0 ipvlan-net
+
+## IPVLAN L3
+`Needs to apply static routing on the router settings`
+
